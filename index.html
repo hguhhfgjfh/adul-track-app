@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdulTrack - Smart Food Safety Detection</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">AdulTrack</h1>
+            <nav class="nav">
+                <button class="nav-toggle" id="navToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home" class="nav-link active">🏠 Home</a></li>
+                    <li><a href="#test" class="nav-link">🔍 Test Food</a></li>
+                    <li><a href="#results" class="nav-link">📊 Results</a></li>
+                    <li><a href="#report" class="nav-link">📝 Report</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="container">
+                <div class="hero">
+                    <h2>Protect Your Plate with AdulTrack</h2>
+                    <p>Advanced food adulteration detection at your fingertips</p>
+                    <button class="btn-primary floating" onclick="showSection('test')">
+                        🚀 Start Testing Now
+                    </button>
+                </div>
+                
+                <div class="features">
+                    <div class="feature-card">
+                        <div class="feature-icon">🥛</div>
+                        <h3>Milk Purity</h3>
+                        <p>Detect detergent, starch, and urea with precision sensors</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🟨</div>
+                        <h3>Turmeric Check</h3>
+                        <p>Identify harmful lead chromate in spices</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🧪</div>
+                        <h3>Smart Analysis</h3>
+                        <p>Real-time sensor data and AI-powered results</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Test Section -->
+        <section id="test" class="section">
+            <div class="container">
+                <h2 style="text-align: center; margin-bottom: 1rem;">Choose Food to Test</h2>
+                <p style="text-align: center; color: var(--text-light); margin-bottom: 2rem;">Select a food item to begin safety analysis</p>
+                
+                <div class="test-options">
+                    <div class="test-card" onclick="selectTest('milk')">
+                        <div class="test-icon">🥛</div>
+                        <h3>Milk</h3>
+                        <p>Detect common adulterants</p>
+                        <div class="test-badge">Popular</div>
+                    </div>
+                    <div class="test-card" onclick="selectTest('turmeric')">
+                        <div class="test-icon">🟨</div>
+                        <h3>Turmeric</h3>
+                        <p>Check for lead chromate</p>
+                    </div>
+                    <div class="test-card" onclick="selectTest('salt')">
+                        <div class="test-icon">🧂</div>
+                        <h3>Salt</h3>
+                        <p>Detect chalk powder</p>
+                    </div>
+                    <div class="test-card" onclick="selectTest('sugar')">
+                        <div class="test-icon">🍚</div>
+                        <h3>Sugar</h3>
+                        <p>Identify washing soda</p>
+                    </div>
+                </div>
+
+                <!-- Test Interface -->
+                <div id="testInterface" class="test-interface hidden">
+                    <h3 id="testTitle" style="text-align: center; margin-bottom: 2rem;">Milk Adulteration Test</h3>
+                    
+                    <div class="sensor-readings">
+                        <div class="sensor">
+                            <label>🧪 pH Level</label>
+                            <div class="sensor-value" id="phValue">--</div>
+                        </div>
+                        <div class="sensor">
+                            <label>⚡ Conductivity</label>
+                            <div class="sensor-value" id="conductivityValue">--</div>
+                        </div>
+                        <div class="sensor">
+                            <label>🎨 Color Score</label>
+                            <div class="sensor-value" id="colorValue">--</div>
+                        </div>
+                    </div>
+                    
+                    <div class="test-controls">
+                        <button class="btn-secondary" onclick="startTest()">
+                            🔄 Start Test
+                        </button>
+                        <button class="btn-primary" onclick="analyzeResults()">
+                            📊 Analyze Results
+                        </button>
+                    </div>
+                    
+                    <div class="test-instructions">
+                        <h4>Testing Instructions:</h4>
+                        <p id="instructions">Place milk sample in the testing chamber and ensure proper contact with sensors for accurate readings.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section id="results" class="section">
+            <div class="container">
+                <h2 style="text-align: center; margin-bottom: 1rem;">Test Results Analysis</h2>
+                <p style="text-align: center; color: var(--text-light); margin-bottom: 2rem;">Detailed analysis of your food safety test</p>
+                
+                <div class="result-card">
+                    <div class="result-status" id="resultStatus">
+                        <div class="status-icon">⏳</div>
+                        <h3>Waiting for Test</h3>
+                        <p>Perform a test to see results</p>
+                    </div>
+                    <div class="result-details" id="resultDetails">
+                        <p>No test data available. Please conduct a food safety test first.</p>
+                    </div>
+                </div>
+                
+                <div class="history">
+                    <h3 style="margin-bottom: 1rem;">📋 Recent Tests</h3>
+                    <div id="testHistory" class="history-list">
+                        <div class="history-item">
+                            <div>
+                                <strong>No tests yet</strong>
+                                <div class="test-time">Start testing to build history</div>
+                            </div>
+                            <div class="status">--</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Report Section -->
+        <section id="report" class="section">
+            <div class="container">
+                <h2 style="text-align: center; margin-bottom: 1rem;">Report Food Adulteration</h2>
+                <p style="text-align: center; color: var(--text-light); margin-bottom: 2rem;">Help authorities take action against unsafe food practices</p>
+                
+                <div class="report-form">
+                    <div class="form-group">
+                        <label for="vendorName">🏪 Vendor Name *</label>
+                        <input type="text" id="vendorName" placeholder="Enter vendor or shop name">
+                    </div>
+                    <div class="form-group">
+                        <label for="location">📍 Location *</label>
+                        <input type="text" id="location" placeholder="Enter shop location">
+                    </div>
+                    <div class="form-group">
+                        <label for="product">🍽️ Product Tested</label>
+                        <select id="product">
+                            <option value="milk">Milk</option>
+                            <option value="turmeric">Turmeric Powder</option>
+                            <option value="salt">Salt</option>
+                            <option value="sugar">Sugar</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="testResult">📝 Test Results *</label>
+                        <textarea id="testResult" placeholder="Describe the test results and observations..." rows="4"></textarea>
+                    </div>
+                    <button class="btn-primary" onclick="submitReport()" style="width: 100%;">
+                        🚨 Submit Report to FSSAI
+                    </button>
+                </div>
+                
+                <div class="report-status hidden" id="reportStatus">
+                    <h3>✅ Report Submitted Successfully!</h3>
+                    <p>Your report has been forwarded to FSSAI authorities. They will investigate the matter.</p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">Reference ID: Loading...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 AdulTrack - Smart Food Safety Detection System</p>
+            <p style="margin-top: 0.5rem; opacity: 0.8;">Protecting Health Through Technology</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
